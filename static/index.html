@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2A & MCP Kitchen Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Pane: Chat Interface -->
+        <div class="chat-pane">
+            <div class="chat-header">
+                <h2>🍽️ Talk to the Waiter</h2>
+                <p>LangChain Agent</p>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message waiter-message">
+                    Hello! I'm your Waiter today. What would you like to order? Try asking for a burger and fries!
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Type your order here..." autocomplete="off" required>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Pane: Architecture & Animation -->
+        <div class="arch-pane">
+            <div class="arch-header">
+                <h2>Live System Architecture</h2>
+                <p>Watch how A2A and MCP protocols route your request.</p>
+            </div>
+
+            <div class="network-canvas">
+                <!-- Data packet animation element -->
+                <div id="data-packet" class="packet hidden"></div>
+
+                <div class="nodes-container">
+                    <!-- User Node -->
+                    <div class="node-wrapper" id="node-user">
+                        <div class="node user-node">
+                            <span class="icon">👤</span>
+                            <h3>Customer</h3>
+                        </div>
+                    </div>
+
+                    <div class="connector h-connector" id="conn-user-waiter"></div>
+
+                    <!-- Waiter Node -->
+                    <div class="node-wrapper" id="node-waiter">
+                        <div class="node waiter-node">
+                            <span class="icon">🤵</span>
+                            <h3>Waiter Agent</h3>
+                            <span class="tech">LangChain</span>
+                        </div>
+                    </div>
+
+                    <div class="connector v-connector" id="conn-waiter-chef">
+                        <span class="protocol-label">A2A Protocol (HTTP)</span>
+                    </div>
+
+                    <!-- Chef Node -->
+                    <div class="node-wrapper" id="node-chef">
+                        <div class="node chef-node">
+                            <span class="icon">👨‍🍳</span>
+                            <h3>Chef Agent</h3>
+                            <span class="tech">Google GenAI</span>
+                        </div>
+                    </div>
+
+                    <div class="connector h-connector" id="conn-chef-kitchen">
+                        <span class="protocol-label">MCP Protocol (stdio)</span>
+                    </div>
+
+                    <!-- Kitchen Node -->
+                    <div class="node-wrapper" id="node-kitchen">
+                        <div class="node kitchen-node">
+                            <span class="icon">📦</span>
+                            <h3>Kitchen System</h3>
+                            <span class="tech">MCP Server</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-log">
+                <h3>System Events</h3>
+                <ul id="event-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+google-genai
+langchain
+langchain-google-genai
+mcp
+fastapi
+uvicorn
+pydantic
+requests
+sse-starlette

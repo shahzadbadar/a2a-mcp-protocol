@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  event-hub:
+    build: .
+    command: python event_hub.py
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  chef:
+    build: .
+    command: python chef_agent.py
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - EVENT_HUB_URL=http://event-hub:5000/publish
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - event-hub
+
+  waiter:
+    build: .
+    command: python waiter_agent.py
+    ports:
+      - "8080:8080"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - CHEF_URL=http://chef:8000/a2a/task
+      - EVENT_HUB_URL=http://event-hub:5000/publish
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - chef
+      - event-hub
